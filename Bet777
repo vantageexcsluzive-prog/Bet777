@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BET777 - Professional Dashboard</title>
+    <style>
+        :root { --green: #b1ff00; --dark: #0b0e14; --card: #161b26; --text: #ffffff; }
+        body { background: var(--dark); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        .header { background: var(--card); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d3648; }
+        .nav { display: flex; background: #111; padding: 10px; gap: 10px; overflow-x: auto; }
+        .btn-nav { background: #252d3d; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+        .btn-nav.active { background: var(--green); color: black; font-weight: bold; }
+        .container { padding: 15px; }
+        .balance-card { background: linear-gradient(135deg, #161b26 0%, #0b0e14 100%); border: 1px solid var(--green); padding: 20px; border-radius: 15px; text-align: center; margin-bottom: 20px; }
+        .balance-val { font-size: 28px; font-weight: 900; color: var(--green); }
+        .match-card { background: var(--card); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #2d3648; }
+        .league { font-size: 11px; color: #888; text-transform: uppercase; }
+        .teams { font-size: 17px; font-weight: bold; margin: 10px 0; display: block; }
+        .market-title { font-size: 12px; color: var(--green); margin-top: 10px; border-top: 1px solid #2d3648; padding-top: 5px; }
+        .odds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 5px; }
+        .odd-btn { background: #252d3d; border: 1px solid #323b4f; color: white; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .odd-btn:active { background: var(--green); color: black; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #333; background: #222; color: white; box-sizing: border-box; }
+        .btn-main { width: 100%; padding: 15px; background: var(--green); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1 style="margin:0; color:var(--green); font-size:22px;">BET777</h1>
+    <div id="user-tag" style="font-size:12px; background:#333; padding:5px 10px; border-radius:15px;">SUPER ADMIN</div>
+</div>
+
+<div class="nav">
+    <button class="btn-nav active" onclick="switchTab(event, 'admin')">ADMIN</button>
+    <button class="btn-nav" onclick="switchTab(event, 'agjent')">AGJENT</button>
+    <button class="btn-nav" onclick="switchTab(event, 'sport')">SPORTE</button>
+</div>
+
+<div class="container">
+    <div id="admin" class="tab-content active">
+        <div class="balance-card">
+            <span>KASA E PËRGJITHSHME</span>
+            <div class="balance-val">∞ LEK</div>
+        </div>
+        <h3>MENAXHIMI I AGJENTËVE</h3>
+        <div class="match-card">
+            <input type="text" id="agj_name" placeholder="Emri i Agjentit">
+            <input type="number" id="agj_lek" placeholder="Shuma fillestare (Lek)">
+            <button class="btn-main" onclick="alert('Agjenti u krijua me sukses!')">KRIJO AGJENT TË RI</button>
+        </div>
+    </div>
+
+    <div id="agjent" class="tab-content">
+        <div class="balance-card">
+            <span>BALANCA JOTE (AGJENT)</span>
+            <div class="balance-val" id="agj-bal">0.00 LEK</div>
+        </div>
+        <p style="color:#888;">Këtu do të shfaqen biletat e lojtarëve të tu...</p>
+    </div>
+
+    <div id="sport" class="tab-content">
+        <h3>NDESHJET LIVE</h3>
+        
+        <div class="match-card">
+            <span class="league">UEFA Champions League</span>
+            <span class="teams">Real Madrid vs Man City</span>
+            <div class="market-title">KOEFICIENTËT (1X2)</div>
+            <div class="odds-grid">
+                <button class="odd-btn" onclick="bet('1', 2.10)">1 <br> 2.10</button>
+                <button class="odd-btn" onclick="bet('X', 3.45)">X <br> 3.45</button>
+                <button class="odd-btn" onclick="bet('2', 3.20)">2 <br> 3.20</button>
+            </div>
+            <div class="market-title">GOLAT (GG/NG & MBI/NËN)</div>
+            <div class="odds-grid">
+                <button class="odd-btn" onclick="bet('GG', 1.65)">GG <br> 1.65</button>
+                <button class="odd-btn" onclick="bet('NG', 2.10)">NG <br> 2.10</button>
+                <button class="odd-btn" onclick="bet('Mbi 2.5', 1.85)">+2.5 <br> 1.85</button>
+            </div>
+        </div>
+
+        <div class="match-card">
+            <span class="league">Premier League</span>
+            <span class="teams">Arsenal vs Bayern</span>
+            <div class="market-title">KOEFICIENTËT (1X2)</div>
+            <div class="odds-grid">
+                <button class="odd-btn" onclick="bet('1', 1.95)">1 <br> 1.95</button>
+                <button class="odd-btn" onclick="bet('X', 3.60)">X <br> 3.60</button>
+                <button class="odd-btn" onclick="bet('2', 4.10)">2 <br> 4.10</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(evt, tabName) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+
+    function bet(marketi, koefi) {
+        let shuma = prompt("Vendos shumën e bastit (Lek):");
+        if(shuma > 0) {
+            alert("Bileta u pranua!\nMarketi: " + marketi + "\nKoeficienti: " + koefi + "\nFitimi i mundshëm: " + (shuma * koefi).toFixed(2) + " Lek");
+        }
+    }
+</script>
+
+</body>
+</html>
